@@ -1,6 +1,6 @@
 # Build local — Revelations2Arm64
 
-Criador: **rcm_70mill / @netherfiles** (créditos obrigatórios em obra
+Criador: **73suave / @netherfiles** (créditos obrigatórios em obra
 derivada — [../CREDITS.md](../CREDITS.md)).
 
 Este repositório é só-fonte: **nenhum arquivo do jogo e nenhum código gerado**
@@ -62,5 +62,5 @@ so builds are local with your own copy. Static recompilation via ReXGlue
 SDK 0.10.0 (XenonRecomp family) + Android patch + `tools/patch_rexglue.py`;
 codegen from `rev2_manifest_android.toml` produces 152,145 functions; the
 Android app in `android/` provides launcher, touch HUD, STFS extraction and
-the Vulkan runtime glue. Creator: **rcm_70mill / @netherfiles** — derivative
+the Vulkan runtime glue. Creator: **73suave / @netherfiles** — derivative
 work must give credit.

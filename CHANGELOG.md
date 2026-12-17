@@ -1,6 +1,6 @@
 # Changelog — Revelations2Arm64
 
-Criador: **rcm_70mill / @netherfiles**. Obra derivada tem que dar os créditos
+Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 ([CREDITS.md](CREDITS.md)).
 
 ## Beta 1 — 2026-12-17

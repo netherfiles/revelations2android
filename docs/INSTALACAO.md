@@ -1,6 +1,6 @@
 # Instalação e uso — Revelations2Arm64 (Beta 1)
 
-Criador: **rcm_70mill / @netherfiles**. Obra derivada tem que dar os créditos
+Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 (veja [../CREDITS.md](../CREDITS.md)).
 
 ## Requisitos
@@ -67,4 +67,4 @@ app create `/sdcard/Revelations2/`, drop **your** Xbox 360 Episode 1 package
 subfolder), reopen the app to extract, pick your GPU driver under
 Settings → GPU Driver (RADV Xclipse / MaliSX2 / System, embedded in the APK)
 and tap Play. No game files are included anywhere. Creator:
-**rcm_70mill / @netherfiles** — derivative work must give credit.
+**73suave / @netherfiles** — derivative work must give credit.

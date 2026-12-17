@@ -2,17 +2,17 @@
 
 ## Português
 
-**Criador deste projeto: rcm_70mill ([@netherfiles](https://github.com/netherfiles)).**
+**Criador deste projeto: 73suave ([@netherfiles](https://github.com/netherfiles)).**
 
 O Revelations2Arm64 — a recompilação estática de Resident Evil Revelations 2
 (Xbox 360, Episódio 1) para Android arm64, incluindo o launcher, o HUD touch,
 a camada de compatibilidade, os patches de runtime e as otimizações — é obra
-de **rcm_70mill / netherfiles**.
+de **73suave / netherfiles**.
 
 **Qualquer obra feita em cima deste projeto tem que dar os créditos.**
 Isso vale para fork, porte para outra plataforma, modificação, redistribuição
 do APK ou das fontes e qualquer trabalho derivado: mantenha o nome do criador
-(**rcm_70mill / @netherfiles**) visível no README, na tela de créditos do app
+(**73suave / @netherfiles**) visível no README, na tela de créditos do app
 e neste arquivo, junto com o link para o repositório original:
 
 https://github.com/netherfiles/revelations2arm64
@@ -31,17 +31,17 @@ Não apague nem esconda este aviso. Crédito não é opcional.
 
 ## English
 
-**Creator of this project: rcm_70mill ([@netherfiles](https://github.com/netherfiles)).**
+**Creator of this project: 73suave ([@netherfiles](https://github.com/netherfiles)).**
 
 Revelations2Arm64 — the static recompilation of Resident Evil Revelations 2
 (Xbox 360, Episode 1) for Android arm64, including the launcher, the touch
 HUD, the compatibility layer, the runtime patches and the optimizations — is
-the work of **rcm_70mill / netherfiles**.
+the work of **73suave / netherfiles**.
 
 **Any work built on top of this project must give credit.** This applies to
 forks, ports to other platforms, modifications, redistribution of the APK or
 the sources, and any derivative work: keep the creator's name
-(**rcm_70mill / @netherfiles**) visible in the README, in the app's credits
+(**73suave / @netherfiles**) visible in the README, in the app's credits
 screen and in this file, together with a link to the original repository:
 
 https://github.com/netherfiles/revelations2arm64

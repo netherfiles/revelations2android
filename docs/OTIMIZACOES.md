@@ -1,6 +1,6 @@
 # Arquitetura e otimizações — Revelations2Arm64
 
-Criador: **rcm_70mill / @netherfiles** (créditos obrigatórios em obra
+Criador: **73suave / @netherfiles** (créditos obrigatórios em obra
 derivada — [../CREDITS.md](../CREDITS.md)).
 
 ## Arquitetura do porte
@@ -73,4 +73,4 @@ Xenos → Vulkan compatibility layer, direct EDRAM resolves, embedded
 RADV/MaliSX2 Vulkan drivers, customizable touch HUD and bring-your-own-game
 extraction. Locked 30 fps in light areas on the test device; heavy real-time
 cutscenes are the current optimization focus. Creator:
-**rcm_70mill / @netherfiles** — derivative work must give credit.
+**73suave / @netherfiles** — derivative work must give credit.

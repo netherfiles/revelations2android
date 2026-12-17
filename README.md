@@ -11,7 +11,7 @@ escrita para este porte.
 
 ## Criador e créditos
 
-**Criador deste projeto: rcm_70mill ([@netherfiles](https://github.com/netherfiles)).**
+**Criador deste projeto: 73suave ([@netherfiles](https://github.com/netherfiles)).**
 
 Qualquer obra feita em cima deste projeto — fork, porte, modificação,
 redistribuição ou trabalho derivado — **tem que dar os créditos ao criador**,
@@ -138,5 +138,5 @@ Nenhum arquivo do jogo é distribuído aqui. Use apenas a sua cópia comprada.
 - Patch Android do SDK: EvilNathan/cod3-android (BSD-3-Clause)
 - Drivers Vulkan embutidos no APK: RADV (Mesa) para Xclipse e MaliSX2 para Mali
 
-E, de novo: **criador deste porte — rcm_70mill / @netherfiles.** Obra
+E, de novo: **criador deste porte — 73suave / @netherfiles.** Obra
 derivada tem que creditar. 🇧🇷

@@ -1,7 +1,7 @@
 # Revelations 2 Beta 1 — Android arm64
 
-**Criador: rcm_70mill / @netherfiles.** Qualquer obra feita em cima tem que
-dar os créditos. / **Creator: rcm_70mill / @netherfiles.** Derivative work
+**Criador: 73suave / @netherfiles.** Qualquer obra feita em cima tem que
+dar os créditos. / **Creator: 73suave / @netherfiles.** Derivative work
 must give credit. (Veja [../CREDITS.md](../CREDITS.md).)
 
 Primeira versão **Beta** do Revelations2Arm64: Resident Evil Revelations 2

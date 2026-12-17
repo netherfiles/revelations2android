@@ -1,6 +1,6 @@
 # NOTICE — Revelations2Arm64
 
-Copyright (C) 2026 rcm_70mill (@netherfiles)
+Copyright (C) 2026 73suave (@netherfiles)
 
 ## Português
 
@@ -8,7 +8,7 @@ Este programa é software livre: você pode redistribuí-lo e/ou modificá-lo
 sob os termos da GNU General Public License, versão 3, como publicada pela
 Free Software Foundation (veja [LICENSE](LICENSE)).
 
-**Crédito obrigatório:** o criador deste projeto é **rcm_70mill
+**Crédito obrigatório:** o criador deste projeto é **73suave
 (@netherfiles)**. Qualquer obra derivada — fork, porte, modificação ou
 redistribuição — tem que manter este aviso, o arquivo
 [CREDITS.md](CREDITS.md) e o crédito visível ao criador, com link para
@@ -26,7 +26,7 @@ This program is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License, version 3, as published
 by the Free Software Foundation (see [LICENSE](LICENSE)).
 
-**Mandatory credit:** the creator of this project is **rcm_70mill
+**Mandatory credit:** the creator of this project is **73suave
 (@netherfiles)**. Any derivative work — fork, port, modification or
 redistribution — must keep this notice, the [CREDITS.md](CREDITS.md) file
 and visible credit to the creator, with a link to

@@ -11,7 +11,7 @@ input) written for this port.
 
 ## Creator and credits
 
-**Creator of this project: rcm_70mill ([@netherfiles](https://github.com/netherfiles)).**
+**Creator of this project: 73suave ([@netherfiles](https://github.com/netherfiles)).**
 
 Any work built on top of this project — fork, port, modification,
 redistribution or derivative work — **must give credit to the creator**,
@@ -110,5 +110,5 @@ trademark. No game files are distributed here. Use only your purchased copy.
 - SDK Android patch: EvilNathan/cod3-android (BSD-3-Clause)
 - Embedded Vulkan drivers in the APK: RADV (Mesa) for Xclipse, MaliSX2 for Mali
 
-And again: **creator of this port — rcm_70mill / @netherfiles.** Derivative
+And again: **creator of this port — 73suave / @netherfiles.** Derivative
 work must give credit.
