@@ -1,0 +1,243 @@
+# Resident Evil Revelations 2 (Xbox 360) Android arm64.
+#
+# This repository is source-only: no game files and no generated code
+# (derived from the game executable) are ever committed, so CI cannot
+# build the APK from this checkout alone. The supported build is local
+# (see README). Accordingly:
+#   - `validate` runs on push/PR: patch script compiles, manifest
+#     parses, and a guard fails if any game/generated file sneaks in.
+#   - `apk` is manual-only and fails early, with an explanation, when
+#     assets/default.xex is absent (always, here). It documents the
+#     full pipeline and runs in a private checkout with your own copy.
+#
+# The ReXGlue SDK is 0.10.0 plus the Android patch from
+# EvilNathan/cod3-android (BSD-3-Clause), because 0.13.0 has no
+# Android platform layer.
+name: android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  SDK_COMMIT: "0c7b01a0ac0479801757507d80533f662fa0815d"
+  SDK_VERSION: "0.10.0"
+  GRADLE_VERSION: "8.10.2"
+  CMAKE_VERSION: "3.30.5"
+  PATCH_REPO: "https://raw.githubusercontent.com/EvilNathan/cod3-android/f9b9dc4563756b01ffeb821d2db4aa56853943b8/android/patches/rexglue-android.patch"
+  NDK_VERSION: "27.3.13750724"
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar script de patch e manifesto
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/patch_rexglue.py
+          python3 - <<'PY'
+          import pathlib, tomllib
+          manifest = tomllib.loads(
+              pathlib.Path("rev2_manifest_android.toml").read_text())
+          assert manifest["project"]["name"] == "rev2"
+          entry = manifest["entrypoint"]
+          # Rev2 does not use ctr_as_local: generated switch sites
+          # must dispatch ctx.ctr (see tools/patch_rexglue.py).
+          assert not entry.get("ctr_as_local", False)
+          assert not entry.get("xer_as_local", False)
+          assert not entry.get("cr_as_local", False)
+          print("manifest ok:", len(entry["functions"]), "extra functions")
+          PY
+
+      - name: Guarda - nenhum arquivo do jogo ou gerado no repo
+        run: |
+          set -euo pipefail
+          bad=$(find . -path ./.git -prune -o -type f \( \
+              -iname '*.xex' -o -iname '*.xexp' -o -iname '*.pak' \
+              -o -iname '*.xwb' -o -iname '*.apk' -o -iname '*.aab' \
+              -o -iname '*.arc' -o -iname '*.wmv' -o -iname '*.xma' \
+              -o -path './nativeXenon/*' \
+              -o \( -path './generated/*' ! -path './generated/README.md' \) \
+              -o -path './rexglue-sdk/*' \
+              \) -print)
+          if [ -n "$bad" ]; then
+            echo "::error::game/generated files must never be committed:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "ok: source-only"
+
+  apk:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Exigir o arquivo do jogo (bring your own)
+        run: |
+          set -euo pipefail
+          if [ ! -f assets/default.xex ]; then
+            echo "::error::assets/default.xex ausente. Este repo e so-fonte:"
+            echo "o executavel do jogo e o codigo gerado nunca sao commitados,"
+            echo "entao o CI nao consegue gerar o APK a partir deste checkout."
+            echo "Build suportado: local, com a sua copia (ver README)."
+            exit 1
+          fi
+          ls -l assets/default.xex
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar o SDK do Android
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          need=""
+          [ -d "$SDK/ndk/$NDK_VERSION" ] || need="$need ndk;$NDK_VERSION"
+          [ -d "$SDK/cmake/$CMAKE_VERSION" ] || need="$need cmake;$CMAKE_VERSION"
+          if [ -n "$need" ]; then
+            set +o pipefail
+            if ! yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --install $need \
+                > /tmp/sdkmanager.log 2>&1; then
+              tail -n 30 /tmp/sdkmanager.log
+              exit 1
+            fi
+            set -o pipefail
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          ls "$SDK/ndk" "$SDK/cmake"
+
+      - name: Cache do SDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            rexglue-sdk
+            rexglue-cli
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: rexglue-sdk-${{ env.SDK_COMMIT }}-v1-rev2
+
+      - name: Baixar o ReXGlue e aplicar o patch
+        run: |
+          set -euo pipefail
+          if [ ! -f rexglue-sdk/.rev2-ready ]; then
+            rm -rf rexglue-sdk
+            git init -q rexglue-sdk
+            cd rexglue-sdk
+            git remote add origin https://github.com/rexglue/rexglue-sdk.git
+            git fetch -q --depth 1 origin "$SDK_COMMIT"
+            git checkout -q FETCH_HEAD
+            git submodule update --init --recursive --depth 1 --quiet
+            curl -fsSL -o /tmp/rexglue-android.patch "$PATCH_REPO"
+            patch -p1 --forward --fuzz=0 < /tmp/rexglue-android.patch
+            touch .rev2-ready
+            cd ..
+          fi
+          grep -c "REX_PLATFORM_ANDROID" rexglue-sdk/CMakeLists.txt
+
+      - name: Aplicar patches no ReXGlue
+        run: |
+          set -euo pipefail
+          python3 tools/patch_rexglue.py rexglue-sdk
+          grep -RIn "NACHO_UNREGISTERED\|NACHO_NULL_FAULT\|NACHO_FAULT_LOG_LIMIT" \
+            rexglue-sdk/src/system/function_dispatcher.cpp \
+            rexglue-sdk/src/system/mmio_handler.cpp \
+            rexglue-sdk/src/system/xmemory.cpp | head -20
+
+      - name: Baixar o codegen 0.10.0
+        run: |
+          set -euo pipefail
+          BIN="rexglue-cli/linux-amd64/bin/rexglue"
+          if [ ! -x "$BIN" ]; then
+            url="https://github.com/rexglue/rexglue-sdk/releases/download/v${SDK_VERSION}/rexglue-sdk-${SDK_VERSION}-linux-amd64.zip"
+            curl -fsSL --retry 3 -o /tmp/sdk-cli.zip "$url"
+            rm -rf rexglue-cli
+            mkdir -p rexglue-cli
+            unzip -q /tmp/sdk-cli.zip -d rexglue-cli
+            chmod +x "$BIN"
+          fi
+          ldd "$BIN" | grep -i "not found" || echo "bibliotecas ok"
+          "$BIN" --version
+
+      - name: Gerar o C++
+        run: |
+          set -euo pipefail
+          BIN="rexglue-cli/linux-amd64/bin/rexglue"
+          if ! "$BIN" codegen rev2_manifest_android.toml > /tmp/codegen.log 2>&1; then
+            echo "::error::codegen failed"
+            tail -n 40 /tmp/codegen.log
+            exit 1
+          fi
+          tail -n 15 /tmp/codegen.log
+          find generated -type f | wc -l
+
+      - name: Verificar funcoes registradas
+        run: |
+          set -euo pipefail
+          F=generated/default/rev2_init.cpp
+          if [ ! -f "$F" ]; then
+            echo "::error::rev2_init.cpp nao encontrado"
+            exit 1
+          fi
+          # entrypoint + as entradas extras do manifesto: se o codegen
+          # as descartar, o jogo quebra em runtime de um jeito dificil
+          # de diagnosticar no aparelho. (Lista do manifesto placeholder
+          # atual; atualizar quando o manifesto final da frente 1 entrar.)
+          for a in 837A1C98 82E129B0 83727250 82F77A50 82F1DE38 82DEEB10 828BD048; do
+            if ! grep -qi "$a" "$F"; then
+              echo "::error::funcao nao registrada: $a"
+              exit 1
+            fi
+          done
+          echo "OK: entrypoint + entradas extras registradas"
+
+      - name: Instalar o Gradle
+        run: |
+          set -euo pipefail
+          if [ ! -x "/opt/gradle-$GRADLE_VERSION/bin/gradle" ]; then
+            curl -fsSL --retry 3 -o /tmp/gradle.zip \
+              "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+            sudo unzip -q /tmp/gradle.zip -d /opt
+          fi
+          echo "/opt/gradle-$GRADLE_VERSION/bin" >> "$GITHUB_PATH"
+          "/opt/gradle-$GRADLE_VERSION/bin/gradle" --version | head -5
+
+      - name: Compilar o APK
+        run: |
+          set -euo pipefail
+          cd android
+          if ! gradle --no-daemon --console=plain assembleDebug \
+              -PrexSdkDir="$GITHUB_WORKSPACE/rexglue-sdk" > /tmp/gradle.log 2>&1; then
+            echo "::error::gradle failed"
+            grep -v "^Download" /tmp/gradle.log | tail -n 80
+            exit 1
+          fi
+          ls -l app/build/outputs/apk/debug/
+
+      - name: Guardar os logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: /tmp/*.log
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Guardar o APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 14

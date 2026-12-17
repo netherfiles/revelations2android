@@ -1,0 +1,60 @@
+# Game files: NEVER commit these. Bring your own copy; the APK reads
+# them from /sdcard/Revelations2 on the phone, and codegen reads
+# assets/default.xex locally only.
+*.xex
+*.xexp
+*.iso
+*.pak
+*.xwb
+*.arc
+*.wmv
+*.xma
+nativeXenon/
+arcadeinfo.xml
+*.part
+assets/default*
+assets/*
+!assets/README.md
+data/
+game/
+
+# Generated recompiled C++: derived from the game executable, produced
+# locally by codegen, never committed (see README, "Build").
+generated/*
+!generated/README.md
+ppc/
+
+# ReXGlue SDK and third-party checkouts
+rexglue/
+sdk/
+rexglue-sdk/
+rexglue-sdk.*-fresh/
+rexglue-cli/
+rexglue-host/
+thirdparty/rexglue/
+
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+
+# Build output
+build/
+out/
+.cxx/
+*.o
+*.so
+*.a
+*.apk
+*.aab
+
+# Python
+__pycache__/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
