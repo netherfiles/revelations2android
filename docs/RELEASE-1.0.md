@@ -86,6 +86,9 @@ transições: ao revelar/carregar área nova ainda há travadas pontuais
 que puxam a média dessas janelas para baixo. Não é 30 cravado o tempo
 todo — é 30 estável no trecho carregado, com engasgo de transição.
 
+**Snapdragon 8 Gen 2 e Snapdragon 8 Gen 3: 30 FPS, não 60 FPS** —
+esse é o alvo/cadência original do Xbox 360 também nesses chips.
+
 **O desempenho pode variar de dispositivo para dispositivo.** Chip, GPU,
 driver, temperatura e configuração mudam o resultado; aparelho quente
 reduz o desempenho em qualquer jogo. Se algo travar, encaminhe os logs
@@ -114,5 +117,7 @@ mode off, Raid leve + 540p internal, experimental new RADV): light
 areas **30.4 fps**, heavy stable areas (dense Raid/combat, already
 loaded) **30.5 fps**, and area transitions/loading **26.7 fps** in the
 windows with a hitch (dips to 20.1–29.5 fps, 0.54–1.20 s spikes).
+Snapdragon 8 Gen 2 and Snapdragon 8 Gen 3: **30 FPS**, not 60 FPS —
+that is the original Xbox 360 target/frame pacing on those chips too.
 Performance may vary from device to device.
 Creator: **73suave (@netherfiles)** — derivative work must give credit.

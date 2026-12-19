@@ -79,6 +79,8 @@ Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
   (Raid/combate denso já carregado) **30,5 fps**; nas transições/
   carregamento de área nova, **26,7 fps** nas janelas com travada
   (quedas pontuais para 20,1–29,5 fps).
+- Snapdragon 8 Gen 2 e Snapdragon 8 Gen 3: **30 FPS**, não 60 FPS —
+  esse é o alvo/cadência original do Xbox 360 também nesses chips.
 - Resolução interna real 540p (3/4) opcional + preset Raid leve;
   conquistas locais estilo Xbox 360; idioma automático pt/en/es.
   **O desempenho pode variar de dispositivo para dispositivo.**

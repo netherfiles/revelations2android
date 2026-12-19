@@ -77,6 +77,8 @@ More detail: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) (PT) and
   leve + 540p internal): light areas **30.4 fps**, heavy stable areas
   (dense Raid/combat, already loaded) **30.5 fps**; area transitions/
   loading **26.7 fps** in windows with a hitch (dips to 20.1–29.5 fps).
+- Snapdragon 8 Gen 2 and Snapdragon 8 Gen 3: **30 FPS**, not 60 FPS —
+  that is the original Xbox 360 target/frame pacing on those chips too.
   **Performance may vary from device to device.**
 - Custom launcher with **Game / Image / Performance / System / GPU Driver /
   Folder / Achievements / Logs / Credits** tabs, automatic language
