@@ -59,9 +59,11 @@ que finge:
 
 ## Estado medido e aviso honesto
 
-Aparelho de referência: Galaxy S24 FE (Exynos 2400e, GPU Xclipse 940),
-alvo de 30 fps, o original do Xbox 360. No Raid pesado, com Raid leve +
-540p interno, o log mediu 30,4 fps cravados no trecho denso.
+Testado no Galaxy S24 FE (Exynos 2400e, GPU Xclipse 940) — o Xclipse
+foi testado de verdade, é o aparelho de referência. Não testado em GPU
+Mali ainda — pode funcionar ou não. Alvo de 30 fps, o original do
+Xbox 360. No Raid pesado, com Raid leve + 540p interno, o log mediu
+30,4 fps cravados no trecho denso.
 
 **O desempenho pode variar de dispositivo para dispositivo.** Chip, GPU,
 driver, temperatura e configuração mudam o resultado; aparelho quente
@@ -82,5 +84,7 @@ pacing, shortened EDRAM resolve paths, embedded Vulkan drivers ([RADV Xclipse by
 Xclipse, MaliSX2 for Mali; Turnip/PowerVR are user-driver slots, not embedded) with clean fallback, a real optional 540p
 (3/4) internal resolution, device detection, local Xbox 360-style
 achievements, and a full launcher with customizable touch HUD.
-Performance may vary from device to device.
+Tested on the Galaxy S24 FE (Exynos 2400e, Xclipse 940 GPU) — Xclipse
+is the tested reference device. Not yet tested on Mali GPUs — it may or
+may not work there. Performance may vary from device to device.
 Creator: **73suave (@netherfiles)** — derivative work must give credit.
