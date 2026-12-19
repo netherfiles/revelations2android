@@ -62,8 +62,23 @@ que finge:
 Testado no Galaxy S24 FE (Exynos 2400e, GPU Xclipse 940) — o Xclipse
 foi testado de verdade, é o aparelho de referência. Não testado em GPU
 Mali ainda — pode funcionar ou não. Alvo de 30 fps, o original do
-Xbox 360. No Raid pesado, com Raid leve + 540p interno, o log mediu
-30,4 fps cravados no trecho denso.
+Xbox 360.
+
+Médias medidas em log no S24 FE (cap de 30 fps, modo economia
+desligado, Raid leve + 540p interno, RADV novo experimental):
+
+| Área | Média de FPS |
+|---|---:|
+| Leve (trechos simples) | **30,4 fps** |
+| Pesada estável (Raid/combate denso, já carregado) | **30,5 fps** |
+| Transição/carregando área nova | **26,7 fps** nas janelas com travada |
+
+Ou seja: área leve e área pesada já carregada seguram os 30 fps do
+original na maior parte do tempo. O ponto fraco honesto são as
+transições: ao revelar/carregar área nova ainda há travadas pontuais
+(no log, janelas caindo para 20,1–29,5 fps, com picos de 0,54–1,20 s),
+que puxam a média dessas janelas para baixo. Não é 30 cravado o tempo
+todo — é 30 estável no trecho carregado, com engasgo de transição.
 
 **O desempenho pode variar de dispositivo para dispositivo.** Chip, GPU,
 driver, temperatura e configuração mudam o resultado; aparelho quente
@@ -86,5 +101,10 @@ Xclipse, MaliSX2 for Mali; Turnip/PowerVR are user-driver slots, not embedded) w
 achievements, and a full launcher with customizable touch HUD.
 Tested on the Galaxy S24 FE (Exynos 2400e, Xclipse 940 GPU) — Xclipse
 is the tested reference device. Not yet tested on Mali GPUs — it may or
-may not work there. Performance may vary from device to device.
+may not work there. Measured averages on the S24 FE (30 fps cap, eco
+mode off, Raid leve + 540p internal, experimental new RADV): light
+areas **30.4 fps**, heavy stable areas (dense Raid/combat, already
+loaded) **30.5 fps**, and area transitions/loading **26.7 fps** in the
+windows with a hitch (dips to 20.1–29.5 fps, 0.54–1.20 s spikes).
+Performance may vary from device to device.
 Creator: **73suave (@netherfiles)** — derivative work must give credit.

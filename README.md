@@ -63,8 +63,12 @@ Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
   [Releases](../../releases) para baixar. Um APK só monta Episódios 1–4,
   extras (The Struggle, Little Miss) e Compatibility Pack/Raid Mode a
   partir dos pacotes do usuário soltos na pasta do jogo.
-- Alvo original do Xbox 360: **30 fps**. Em área leve o jogo roda cravado
-  em 30 fps no aparelho de teste (Galaxy S24 FE, Exynos 2400e / Xclipse 940).
+- Alvo original do Xbox 360: **30 fps**. Médias medidas em log no
+  Galaxy S24 FE (Exynos 2400e / Xclipse 940, cap 30, economia desligada,
+  Raid leve + 540p interno): área leve **30,4 fps**, área pesada estável
+  (Raid/combate denso já carregado) **30,5 fps**; nas transições/
+  carregamento de área nova, **26,7 fps** nas janelas com travada
+  (quedas pontuais para 20,1–29,5 fps).
 - Resolução interna real 540p (3/4) opcional + preset Raid leve;
   conquistas locais estilo Xbox 360; idioma automático pt/en/es.
   **O desempenho pode variar de dispositivo para dispositivo.**

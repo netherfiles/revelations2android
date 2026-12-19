@@ -63,10 +63,11 @@ More detail: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) (PT) and
   [Releases](../../releases) page. One APK mounts Episodes 1–4, the extra
   episodes (The Struggle, Little Miss) and the Compatibility Pack / Raid
   Mode from your own packages placed loose in the game folder.
-- Original Xbox 360 target: **30 fps**. On the reference device (Galaxy
-  S24 FE, Exynos 2400e / Xclipse 940) the game holds a stable 30 fps most
-  of the time, with the optional real 540p (3/4) internal resolution and
-  the "Raid leve" preset for the heaviest stretches.
+- Original Xbox 360 target: **30 fps**. Measured log averages on the
+  Galaxy S24 FE (Exynos 2400e / Xclipse 940, 30 fps cap, eco off, Raid
+  leve + 540p internal): light areas **30.4 fps**, heavy stable areas
+  (dense Raid/combat, already loaded) **30.5 fps**; area transitions/
+  loading **26.7 fps** in windows with a hitch (dips to 20.1–29.5 fps).
   **Performance may vary from device to device.**
 - Custom launcher with **Game / Image / Performance / System / GPU Driver /
   Folder / Achievements / Logs / Credits** tabs, automatic language
