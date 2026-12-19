@@ -1,4 +1,10 @@
-# Instalação e uso — Revelations2Arm64 (1.0)
+# Instalação e uso — Revelations 2 Android 1.0
+
+## ⭐ JOGO COMPLETO — todos os episódios e DLCs
+
+**Não é só o Episódio 1:** Episódios 1, 2, 3 e 4 + extras The Struggle
+e Little Miss + Compatibility Pack/Raid Mode — todos os episódios e
+todos os DLCs, montados dos seus pacotes.
 
 Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 (veja [../CREDITS.md](../CREDITS.md)).
@@ -7,8 +13,9 @@ Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 
 - Android arm64 (arm64-v8a), Android 10 (API 29) ou mais novo.
 - Espaço para o APK (~59 MB), o pacote do jogo (~1,67 GB) e a extração.
-- A sua cópia do **Resident Evil Revelations 2 — Episódio 1 de Xbox 360**
-  (Title ID `5841144C`). Nenhum arquivo do jogo vem no APK ou neste repo.
+- A sua cópia completa do **Resident Evil Revelations 2 de Xbox 360**
+  (Title ID `5841144C`): Episódios 1–4, extras The Struggle e Little
+  Miss e Compatibility Pack. Nenhum arquivo do jogo vem no APK ou repo.
 
 ## Passo a passo
 
@@ -21,10 +28,10 @@ Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
    ├── rev2-data/    (dados do runtime, cache de shader, save)
    └── LEIA-ME.txt
    ```
-3. Coloque o pacote do Episódio 1 **solto direto** em
+3. Coloque **todos os pacotes** (Episódios 1, 2, 3 e 4, extras The
+   Struggle e Little Miss e Compatibility Pack) **soltos direto** em
    `/sdcard/Revelations2/` — sem pasta dentro de pasta
-   (nada de `5841144C/000D0000/...`) e sem estar zipado. É só esse arquivo
-   de ~1,67 GB.
+   (nada de `5841144C/000D0000/...`) e sem estar zipado.
 4. Reabra o app e espere a extração terminar sozinha.
 5. Em **Ajustes → Driver GPU**, escolha:
    - **RADV Xclipse** — aparelhos com GPU Xclipse (ex.: Galaxy S24 FE);
@@ -62,9 +69,10 @@ Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 ## English summary
 
 Install the Release APK (Android arm64, API 29+), grant file access, let the
-app create `/sdcard/Revelations2/`, drop **your** Xbox 360 Episode 1 package
-(Title ID `5841144C`, ~1.67 GB, loose in that folder, not zipped, no
-subfolder), reopen the app to extract, pick your GPU driver under
+app create `/sdcard/Revelations2/`, drop **all your** Xbox 360 packages
+(Title ID `5841144C`: Episodes 1–4, extras The Struggle and Little Miss
+and the Compatibility Pack — the complete game, not Episode 1 only —
+loose in that folder, not zipped, no subfolder), reopen the app to mount, pick your GPU driver under
 Settings → GPU Driver (RADV Xclipse / MaliSX2 / System, embedded in the APK)
 and tap Play. No game files are included anywhere. Creator:
 **73suave / @netherfiles** — derivative work must give credit.

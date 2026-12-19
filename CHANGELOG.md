@@ -3,9 +3,10 @@
 Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 ([CREDITS.md](CREDITS.md)).
 
-## 1.0 — 2026-12-18
+## Revelations 2 Android 1.0 — 2026-12-18
 
-Episódios e DLCs completos num APK só: Episódios 1–4, extras The
+**JOGO COMPLETO — não é só o Episódio 1.** Todos os episódios e DLCs
+num APK só: Episódios 1–4, extras The
 Struggle (Moira) e Little Miss (Natalia) e Compatibility Pack/Raid
 Mode, montados dos pacotes do usuário soltos na pasta do jogo.
 

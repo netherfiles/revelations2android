@@ -4,8 +4,10 @@
 
 **Criador deste projeto: 73suave ([@netherfiles](https://github.com/netherfiles)).**
 
-O Revelations2Arm64 — a recompilação estática de Resident Evil Revelations 2
-(Xbox 360, Episódio 1) para Android arm64, incluindo o launcher, o HUD touch,
+O Revelations 2 Android 1.0 — a recompilação estática do jogo completo
+Resident Evil Revelations 2 (Xbox 360: Episódios 1, 2, 3 e 4, extras
+The Struggle e Little Miss e Compatibility Pack/Raid — todos os
+episódios e DLCs, não só o Episódio 1) para Android, incluindo o launcher, o HUD touch,
 a camada de compatibilidade, os patches de runtime e as otimizações — é obra
 de **73suave / netherfiles**.
 
@@ -33,8 +35,10 @@ Não apague nem esconda este aviso. Crédito não é opcional.
 
 **Creator of this project: 73suave ([@netherfiles](https://github.com/netherfiles)).**
 
-Revelations2Arm64 — the static recompilation of Resident Evil Revelations 2
-(Xbox 360, Episode 1) for Android arm64, including the launcher, the touch
+Revelations 2 Android 1.0 — the static recompilation of the complete
+Resident Evil Revelations 2 (Xbox 360: Episodes 1, 2, 3 and 4, extras
+The Struggle and Little Miss and Compatibility Pack/Raid — all
+episodes and DLCs, not Episode 1 only) for Android, including the launcher, the touch
 HUD, the compatibility layer, the runtime patches and the optimizations — is
 the work of **73suave / netherfiles**.
 

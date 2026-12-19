@@ -1,7 +1,16 @@
-# Revelations2Arm64
+# Revelations 2 Android 1.0
+
+## ⭐ JOGO COMPLETO — todos os episódios e DLCs
+
+**Não é só o Episódio 1.** Esta é a versão completa de Resident Evil
+Revelations 2: **Episódio 1 + Episódio 2: Contemplation + Episódio 3:
+Judgment + Episódio 4: Metamorphosis + episódios extras The Struggle
+(Moira) e Little Miss (Natalia) + Compatibility Pack com Raid Mode** —
+todos os episódios e todos os DLCs, num APK só, montados dos seus
+próprios pacotes de Xbox 360 colocados na pasta do jogo.
 
 **Resident Evil Revelations 2 (Xbox 360) recompilado estaticamente
-para Android arm64** — sem emulador. O código PowerPC do jogo é traduzido
+para Android** — sem emulador. O código PowerPC do jogo é traduzido
 antecipadamente para código nativo arm64 com o
 [ReXGlue](https://github.com/rexglue/rexglue-sdk) e roda direto no aparelho,
 com uma camada de compatibilidade (kernel/XAM, Xenos → Vulkan, áudio, input)
@@ -52,7 +61,8 @@ mantendo este aviso e o arquivo [CREDITS.md](CREDITS.md). Veja também
   verdade. Controle físico também funciona.
 - **Bring your own game.** Nem este repositório nem o APK contêm arquivo do
   jogo: sem pacote, sem executável, sem assets, sem código gerado. O app
-  extrai **o seu** pacote do Episódio 1 no celular.
+  extrai e monta **os seus** pacotes — Episódios 1, 2, 3 e 4, extras
+  The Struggle e Little Miss e o Compatibility Pack/Raid — no celular.
 
 Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
 [docs/BUILD.md](docs/BUILD.md).
@@ -88,18 +98,20 @@ Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
    Android 10 / API 29 ou mais novo).
 2. Abra o app e conceda acesso aos arquivos. Ele cria sozinho a pasta
    `/sdcard/Revelations2/` (com `driver/`, `rev2-data/` e um `LEIA-ME.txt`).
-3. Coloque **os seus** pacotes de Xbox 360 (Title ID `5841144C`, Episódio 1
-   o arquivo único de ~1,67 GB, solto direto dentro de
-   `/sdcard/Revelations2/`, sem subpasta e sem zip) e reabra o app — ele
-   extrai sozinho.
+3. Coloque **todos os seus** pacotes de Xbox 360 (Title ID `5841144C`)
+   soltos direto dentro de `/sdcard/Revelations2/`, sem subpasta e sem
+   zip: Episódio 1 (~1,67 GB), Episódio 2, Episódio 3, Episódio 4,
+   extras The Struggle e Little Miss e o Compatibility Pack. Reabra o
+   app — ele monta o jogo completo sozinho.
 4. Em **Ajustes → Driver GPU**, escolha o driver do seu aparelho
    (RADV Xclipse, MaliSX2 ou Sistema) e toque em **Jogar**.
 
 **Traga o seu jogo:** este repositório e o APK **não contêm nenhum arquivo
 do jogo** — nem pacote, nem executável, nem assets, nem código gerado.
-Você precisa da sua própria cópia. Episódios 2–4, extras e o
-Compatibility Pack são pacotes separados: coloque cada um solto na
-mesma pasta e reabra o app — ele monta sozinho.
+Você precisa da sua própria cópia completa. Episódios 1–4, os extras
+The Struggle e Little Miss e o Compatibility Pack são pacotes
+separados: coloque **todos** soltos na mesma pasta e reabra o app —
+ele monta o jogo completo, com todos os episódios e DLCs, sozinho.
 
 ## Estrutura do repositório
 

@@ -1,11 +1,17 @@
-# Revelations 2 1.0 — Android arm64
+# Revelations 2 Android 1.0
+
+## ⭐ JOGO COMPLETO — todos os episódios e DLCs
+
+**Não é só o Episódio 1.** O jogo está completo: Episódios 1, 2, 3 e 4,
+os episódios extras The Struggle e Little Miss e o Compatibility Pack
+com Raid Mode — todos os episódios e todos os DLCs num APK só.
 
 **Criador: 73suave (@netherfiles).** Qualquer obra feita em cima — fork,
 porte, modificação ou redistribuição — tem que dar os créditos, mantendo o
 aviso e o link do repositório original.
 
 Resident Evil Revelations 2 de Xbox 360 recompilado estaticamente para
-Android arm64 — sem emulador e **sem nenhum arquivo do jogo**: traga a sua
+Android — sem emulador e **sem nenhum arquivo do jogo**: traga a sua
 cópia (bring-your-own-game). Um APK só monta todos os pacotes que você
 colocar soltos na pasta do jogo:
 
@@ -90,7 +96,9 @@ pela aba Logs do próprio app.
 ## English summary
 
 Resident Evil Revelations 2 (Xbox 360) statically recompiled for Android
-arm64 — no emulator and no game files included: bring your own copy. One
+— no emulator. **COMPLETE GAME — not Episode 1 only:** Episodes 1, 2, 3
+and 4, extra episodes The Struggle and Little Miss, and the
+Compatibility Pack with Raid Mode — all episodes and all DLCs. and no game files included: bring your own copy. One
 APK mounts every package you place loose in `/sdcard/Revelations2/`:
 Episodes 1–4, the extra episodes The Struggle and Little Miss, and the
 Compatibility Pack for Raid Mode. Optimization was done stage by stage

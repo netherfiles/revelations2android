@@ -1,7 +1,16 @@
-# Revelations2Arm64
+# Revelations 2 Android 1.0
+
+## ⭐ COMPLETE GAME — all episodes and DLCs
+
+**This is not Episode 1 only.** This is the complete Resident Evil
+Revelations 2: **Episode 1 + Episode 2: Contemplation + Episode 3:
+Judgment + Episode 4: Metamorphosis + extra episodes The Struggle
+(Moira) and Little Miss (Natalia) + Compatibility Pack with Raid
+Mode** — every episode and every DLC, in a single APK, mounted from
+your own Xbox 360 packages placed in the game folder.
 
 **Resident Evil Revelations 2 (Xbox 360) statically recompiled for
-Android arm64** — no emulator. The game's PowerPC code is translated
+Android** — no emulator. The game's PowerPC code is translated
 ahead of time into native arm64 code with
 [ReXGlue](https://github.com/rexglue/rexglue-sdk) and runs directly on the
 device, with a compatibility layer (kernel/XAM, Xenos → Vulkan, audio,
@@ -84,20 +93,23 @@ More detail: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) (PT) and
    (Android arm64, Android 10 / API 29+).
 2. Open the app and grant file access. It creates `/sdcard/Revelations2/`
    by itself (with `driver/`, `rev2-data/` and a `LEIA-ME.txt`).
-3. Drop **your** Xbox 360 packages (Title ID `5841144C`; Episode 1 is the
-   single ~1.67 GB file) loose directly inside `/sdcard/Revelations2/` —
-   no subfolder, not zipped — and reopen the app. It mounts everything by
-   itself; wait for it to finish before playing. Once installed, you may
-   delete the loose package to free space.
+3. Drop **all your** Xbox 360 packages (Title ID `5841144C`) loose
+   directly inside `/sdcard/Revelations2/` — no subfolder, not zipped:
+   Episode 1 (~1.67 GB), Episode 2, Episode 3, Episode 4, the extras
+   The Struggle and Little Miss, and the Compatibility Pack. Reopen the
+   app — it mounts the complete game by itself; wait for it to finish
+   before playing. Once installed, you may delete the loose packages
+   to free space.
 4. Tap **Play**. Episodes and extras unlock with campaign progress, as in
    the original; Raid Mode needs the Compatibility Pack and a finished
    campaign episode.
 
 **Bring your own game:** this repository and the APK **contain no game
 files at all** — no package, no executable, no assets, no generated code.
-You need your own copy. Episodes 2–4, the extras and the Compatibility
-Pack are separate packages: drop each one loose in the same folder and
-reopen the app.
+You need your own complete copy. Episodes 1–4, the extras The
+Struggle and Little Miss and the Compatibility Pack are separate
+packages: drop **all of them** loose in the same folder and reopen
+the app — it mounts the complete game, with all episodes and DLCs.
 
 ## Repository layout
 
