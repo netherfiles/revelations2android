@@ -1,4 +1,4 @@
-# Instalação e uso — Revelations2Arm64 (Beta 1)
+# Instalação e uso — Revelations2Arm64 (1.0)
 
 Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 (veja [../CREDITS.md](../CREDITS.md)).
@@ -12,8 +12,8 @@ Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 
 ## Passo a passo
 
-1. Baixe `revelations2-beta1.apk` na aba Releases e instale.
-2. Abra o app **Revelations 2 Beta** e conceda acesso a todos os arquivos.
+1. Baixe `revelations2-1.0.apk` na aba Releases e instale.
+2. Abra o app **Revelations 2** e conceda acesso a todos os arquivos.
    Ele cria sozinho:
    ```
    /sdcard/Revelations2/

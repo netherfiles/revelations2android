@@ -3,6 +3,47 @@
 Criador: **73suave / @netherfiles**. Obra derivada tem que dar os créditos
 ([CREDITS.md](CREDITS.md)).
 
+## 1.0 — 2026-12-18
+
+Episódios e DLCs completos num APK só: Episódios 1–4, extras The
+Struggle (Moira) e Little Miss (Natalia) e Compatibility Pack/Raid
+Mode, montados dos pacotes do usuário soltos na pasta do jogo.
+
+- Conquistas locais estilo Xbox 360: toast na tela ao desbloquear
+  jogando, aba Conquistas no launcher com ícones do próprio jogo.
+- Launcher renovado: notas/recomendados atualizados, detecção de
+  aparelho (fraco/intermediário/forte + driver certo), idioma
+  automático pt/en/es, abas Logs e Créditos, fullscreen sem barra
+  preta, Dados do jogo em linguagem fácil.
+- HUD touch com ícones 3D; mira arrastável.
+- Otimização etapa por etapa (ver docs/RELEASE-1.0.md): driver RADV
+  via loader, resolução interna real 540p (3/4), preset Raid leve,
+  VRS consertado. Desempenho pode variar de dispositivo pra
+  dispositivo.
+
+## Beta 5 — 2026-12-17
+
+Aprovada pelo criador depois de teste no Galaxy S24 FE: eco desligado,
+28,8–31 fps na maior parte de uma sessão de 6 minutos.
+
+- **Beta2:** codegen `skip_msr` + `cr/ctr/xer_as_local` (lock global guest
+  fora; CPU pesada ~350–390% → ~211–266%), GPU ms por frame, driver
+  efetivo visível, modo economia, present interval, ADPF confirmado.
+- **Beta3:** GPU por render pass, fusão de passes (área cheia), DONT_CARE
+  loadOp, `texture_quality` alta/baixa, estado do ADPF no overlay,
+  RSS/PSS detalhado.
+- **Beta4:** cobertura do passgpu corrigida (escalada; transfer ~40% e
+  resolve/barrier ~37% da GPU, shading só ~20%), área de render guest
+  apertada para a união dos scissors, VmSwap/pressão de memória/corrente
+  da bateria no perf.
+- **Beta5:** botão Modo eco visível na tela inicial (antes era cortado
+  pelo layout), ícones das seções com nome, inventário completo de
+  opções conferido, tentativa de surface do RADV documentada (a
+  superfície Android é do loader do sistema, não do driver).
+- APK de 57.905.985 bytes, SHA-256
+  `1ee30240819c1c752f734eda69c0514e10d4c4db3d2b123228e7bd4765b69a9f`,
+  `versionName beta5`, versionCode 18, mesma assinatura da beta2–beta4.
+
 ## Beta 1 — 2026-12-17
 
 Virada para Beta depois do review completo pedra por pedra.

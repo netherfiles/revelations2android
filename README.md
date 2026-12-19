@@ -1,6 +1,6 @@
 # Revelations2Arm64
 
-**Resident Evil Revelations 2 (Xbox 360, Episódio 1) recompilado estaticamente
+**Resident Evil Revelations 2 (Xbox 360) recompilado estaticamente
 para Android arm64** — sem emulador. O código PowerPC do jogo é traduzido
 antecipadamente para código nativo arm64 com o
 [ReXGlue](https://github.com/rexglue/rexglue-sdk) e roda direto no aparelho,
@@ -38,9 +38,14 @@ mantendo este aviso e o arquivo [CREDITS.md](CREDITS.md). Veja também
   render target para a textura, com troca de canais e conversão de formato),
   matando a principal fonte de engasgos. Cache de shader/pipeline persiste
   entre sessões, com compilação assíncrona e pré-compilação.
-- **Drivers Vulkan embutidos.** O APK traz RADV (GPU Xclipse) e MaliSX2
-  (GPU Mali) ao lado da opção do driver do sistema, com fallback limpo e log
-  de qual driver realmente rodou.
+- **Drivers Vulkan embutidos.** O APK traz o
+  [RADV Xclipse do JimVulkan](https://github.com/JimVulkan/radv-xclipse)
+  (GPU Xclipse) e o MaliSX2 (GPU Mali) ao lado da opção do driver do
+  sistema, entrando pela rota certa do Android, com fallback limpo e log
+  de qual driver realmente rodou. O launcher detecta o aparelho
+  (fraco / intermediário / forte) e indica driver e configuração certos
+  para cada GPU — Xclipse, Mali/MediaTek, Adreno/Snapdragon ou PowerVR.
+  Turnip e PowerVR não vão embutidos: são slot para o driver do usuário.
 - **HUD touch.** Cada ação com seu ícone (mirar, atirar, correr, esquiva,
   analógico virtual, trocar de personagem etc.), sem rótulo de botão de
   Xbox, com layout totalmente personalizável, salvo, e multitouch de
@@ -52,14 +57,19 @@ mantendo este aviso e o arquivo [CREDITS.md](CREDITS.md). Veja também
 Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
 [docs/BUILD.md](docs/BUILD.md).
 
-## Estado atual: Beta 1
+## Estado atual: 1.0
 
-- **Beta 1** (`versionName beta1`, versionCode 14), APK na aba
-  [Releases](../../releases) para baixar.
+- **1.0** (`versionName 1.0`, versionCode 36), APK na aba
+  [Releases](../../releases) para baixar. Um APK só monta Episódios 1–4,
+  extras (The Struggle, Little Miss) e Compatibility Pack/Raid Mode a
+  partir dos pacotes do usuário soltos na pasta do jogo.
 - Alvo original do Xbox 360: **30 fps**. Em área leve o jogo roda cravado
   em 30 fps no aparelho de teste (Galaxy S24 FE, Exynos 2400e / Xclipse 940).
-- Cutscenes pesadas em tempo real ainda estão em otimização — é o foco atual.
-- Launcher próprio em português, com abas **Jogo / Ajustes**, preset
+- Resolução interna real 540p (3/4) opcional + preset Raid leve;
+  conquistas locais estilo Xbox 360; idioma automático pt/en/es.
+  **O desempenho pode variar de dispositivo para dispositivo.**
+- Launcher próprio, com abas **Jogo / Imagem / Desempenho / Sistema /
+  Driver GPU / Pasta / Conquistas / Logs / Créditos**, preset
   recomendado e opções reais (nada de botão falso).
 - **HUD touch intuitivo**: cada ação com seu ícone (mirar, atirar, correr,
   esquiva, analógico virtual, trocar de personagem etc.), sem botões de
@@ -74,7 +84,7 @@ Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
    Android 10 / API 29 ou mais novo).
 2. Abra o app e conceda acesso aos arquivos. Ele cria sozinho a pasta
    `/sdcard/Revelations2/` (com `driver/`, `rev2-data/` e um `LEIA-ME.txt`).
-3. Coloque **o seu** pacote do Episódio 1 de Xbox 360 (Title ID `5841144C`,
+3. Coloque **os seus** pacotes de Xbox 360 (Title ID `5841144C`, Episódio 1
    o arquivo único de ~1,67 GB, solto direto dentro de
    `/sdcard/Revelations2/`, sem subpasta e sem zip) e reabra o app — ele
    extrai sozinho.
@@ -83,8 +93,9 @@ Detalhes: [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) e
 
 **Traga o seu jogo:** este repositório e o APK **não contêm nenhum arquivo
 do jogo** — nem pacote, nem executável, nem assets, nem código gerado.
-Você precisa da sua própria cópia do Episódio 1. Episódios 2–4 são DLCs
-separados e ainda não são montados nesta versão.
+Você precisa da sua própria cópia. Episódios 2–4, extras e o
+Compatibility Pack são pacotes separados: coloque cada um solto na
+mesma pasta e reabra o app — ele monta sozinho.
 
 ## Estrutura do repositório
 
@@ -124,7 +135,7 @@ CMake 3.30.5). Como o código gerado deriva do executável do jogo, ele nunca
 - [docs/INSTALACAO.md](docs/INSTALACAO.md) — instalar, pasta do jogo, drivers, HUD
 - [docs/BUILD.md](docs/BUILD.md) — compilar localmente
 - [docs/OTIMIZACOES.md](docs/OTIMIZACOES.md) — o que já foi otimizado e o que falta
-- [CHANGELOG.md](CHANGELOG.md) — da alfa1 à beta1
+- [CHANGELOG.md](CHANGELOG.md) — da alfa1 à 1.0
 
 ## Aviso legal
 
@@ -136,7 +147,9 @@ Nenhum arquivo do jogo é distribuído aqui. Use apenas a sua cópia comprada.
 
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) — recompilador e runtime
 - Patch Android do SDK: EvilNathan/cod3-android (BSD-3-Clause)
-- Drivers Vulkan embutidos no APK: RADV (Mesa) para Xclipse e MaliSX2 para Mali
+- [RADV Xclipse do JimVulkan](https://github.com/JimVulkan/radv-xclipse) —
+  driver Vulkan embutido para GPU Xclipse. Obrigado!
+- MaliSX2 — driver Vulkan embutido para GPU Mali
 
 E, de novo: **criador deste porte — 73suave / @netherfiles.** Obra
 derivada tem que creditar. 🇧🇷
