@@ -1,0 +1,15 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Resident Evil: Revelations 2",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "status": "released",
+  "targets": ["Android"],
+  "toolchain": "Rexglue",
+  "maintainers": ["73suave (@netherfiles)"],
+  "links": [
+    {"label": "Instagram", "url": "https://www.instagram.com/73suave_"},
+    {"label": "YouTube", "url": "https://youtube.com/@73suave"}
+  ],
+  "notes": "Static recompilation for Android arm64. Version 1.1 released, full game (Episodes 1-4 + extras/Raid), no game files in the APK. Still being optimized."
+}
