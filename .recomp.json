@@ -11,5 +11,5 @@
     {"label": "Instagram", "url": "https://www.instagram.com/73suave_"},
     {"label": "YouTube", "url": "https://youtube.com/@73suave"}
   ],
-  "notes": "Static recompilation for Android arm64. Version 1.1 released, full game (Episodes 1-4 + extras/Raid), no game files in the APK. Still being optimized."
+  "notes": "Static recompilation for Android arm64. Version 1.1 released, complete: all episodes and all DLCs included (Episodes 1-4, The Struggle, Little Miss, Raid Mode), no game files in the APK. Still being optimized."
 }
